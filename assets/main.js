@@ -135,14 +135,15 @@ document.querySelectorAll(".reveal").forEach((el, i) => {
     "skills.txt": "IR · DFIR · Detection Engineering · SOAR\nThreat Hunting · CTI · AI · Cloud",
     "stack.txt": "SIEM  Splunk · QRadar · ArcSight · Logsign\nEDR   CrowdStrike Falcon · Trend Micro\nNET   WAF · IPS · Suricata · Snort · A10\nINTEL ATT&amp;CK · SOCRadar · Mandiant\nAUTO  SOAR · Python · AI · GCP · AWS\n+ whatever your stack runs",
     "education.txt": "B.Sc. Software Engineering\nKırklareli University · 2018–2022\nranked 3rd · GPA 3.62",
+    "projects.txt": "promptonym · privacy layer for AI chatbots\nlive on the Chrome Web Store · open source",
     "contact.txt": "yusufturrgut@gmail.com\nlinkedin.com/in/yusuf-turgut",
   };
-  const sections = ["about", "expertise", "experience", "contact"];
+  const sections = ["about", "projects", "expertise", "experience", "contact"];
   const mitre = [["T1566.001", "Spearphishing Attachment", "Initial Access"], ["T1059.001", "PowerShell", "Execution"], ["T1078", "Valid Accounts", "Persistence"], ["T1190", "Exploit Public-Facing App", "Initial Access"], ["T1021.001", "Remote Desktop Protocol", "Lateral Movement"], ["T1055", "Process Injection", "Defense Evasion"], ["T1003.001", "LSASS Memory", "Credential Access"], ["T1486", "Data Encrypted for Impact", "Impact"], ["T1071.001", "Web Protocols (C2)", "Command & Control"]];
   const hist = []; let hi = 0;
 
   const commands = {
-    help: () => [row("profile", ["whoami", "about", "creed", "scope", "skills", "stack", "experience", "education", "contact"]), row("security", ["scan", "hunt", "mitre", "ioc", "status", "incidents"]), row("shell", ["ls", "cat", "open", "history", "clear"]), dim("tab completes · ↑↓ history · click any command")].join("\n"),
+    help: () => [row("profile", ["whoami", "about", "projects", "creed", "scope", "skills", "stack", "experience", "education", "contact"]), row("security", ["scan", "hunt", "mitre", "ioc", "status", "incidents"]), row("shell", ["ls", "cat", "open", "history", "clear"]), dim("tab completes · ↑↓ history · click any command")].join("\n"),
     whoami: () => `Yusuf Turgut\n${ok("Senior Cyber Security Incident Responder")} @ Turkcell`,
     scope: () => `${I("declared scope: incident response")}\n${K("effective scope: wherever the problem is")}`,
     creed: () => `out of scope? ${ok("still my problem.")}\nrespond · hunt · detect · automate · harden · mentor`,
@@ -150,6 +151,10 @@ document.querySelectorAll(".reveal").forEach((el, i) => {
     skills: () => files["skills.txt"],
     stack: () => files["stack.txt"],
     education: () => files["education.txt"],
+    projects: () => `${ok("promptonym")} ${dim("· privacy layer for AI chatbots")}\n${btn("promptonym", "details")} ${btn("install")} ${btn("repo")} ${btn("open projects", "view")}`,
+    promptonym: () => `masks personal data before it reaches ChatGPT, Gemini or Claude\n25 data types · checksum-validated · ${ok("100% local")}\n${btn("install")} ${btn("repo")}`,
+    install: () => { window.open("https://chromewebstore.google.com/detail/hikponggjppmjlacokafhnpjodkfnfle", "_blank", "noopener"); return K("opening chrome web store…"); },
+    repo: () => { window.open("https://github.com/yusufturgut/promptonym", "_blank", "noopener"); return K("opening github.com/yusufturgut/promptonym…"); },
     experience: () => { go("experience"); return I("5+ years · opening timeline…"); },
     contact: () => { go("contact"); return `${K("yusufturrgut@gmail.com")}\n${btn("email")} ${btn("linkedin")} ${btn("github")}`; },
     email: () => { location.href = "mailto:yusufturrgut@gmail.com"; return K("opening mail client…"); },
