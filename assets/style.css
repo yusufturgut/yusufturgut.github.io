@@ -774,6 +774,6 @@ p.tagline { display: block; margin: 0 0 22px; min-height: 1.5em; }
 .proj-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 .proj-shot { display: block; border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0,0,0,.8); transition: transform .3s, border-color .3s; }
 .proj-shot:hover { transform: translateY(-4px); border-color: var(--accent); }
-.proj-shot img { display: block; width: 100%; height: auto; }
+.proj-shot img, .proj-shot video { display: block; width: 100%; height: auto; aspect-ratio: 1; background: #0b0c0f; }
 .proj > * { min-width: 0; }
 @media (max-width: 900px) { .proj { grid-template-columns: 1fr; padding: 24px; gap: 28px; } }
